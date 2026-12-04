@@ -21,11 +21,14 @@ jobs:
       - name: Build app bundle and ZIP
         run: ./build.sh
 
+      - name: Prepare portable artifact name
+        run: cp 'dist/一键解锁助手-macOS.zip' dist/quarantine-unlocker-macos.zip
+
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: 一键解锁助手-macOS
-          path: dist/一键解锁助手-macOS.zip
+          name: quarantine-unlocker-macos
+          path: dist/quarantine-unlocker-macos.zip
           if-no-files-found: error
           retention-days: 14
 
@@ -39,11 +42,13 @@ jobs:
       - name: Download build archive
         uses: actions/download-artifact@v4
         with:
-          name: 一键解锁助手-macOS
+          name: quarantine-unlocker-macos
           path: dist
 
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: gh release create "$GITHUB_REF_NAME" "dist/一键解锁助手-macOS.zip" --verify-tag --title "$GITHUB_REF_NAME" --generate-notes
+        run: |
+          mv dist/quarantine-unlocker-macos.zip "dist/quarantine-unlocker-macos-${GITHUB_REF_NAME}.zip"
+          gh release create "$GITHUB_REF_NAME" "dist/quarantine-unlocker-macos-${GITHUB_REF_NAME}.zip" --verify-tag --title "$GITHUB_REF_NAME" --generate-notes

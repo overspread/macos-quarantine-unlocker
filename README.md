@@ -22,6 +22,7 @@ macOS 的隔离标记用于提示文件来自互联网。移除它会绕过 Gate
 - <code>一键解锁助手-macOS.zip</code>
 
 也可以从 GitHub Actions 最近一次成功的构建下载 ZIP artifact。
+GitHub Release 中的版本下载包使用 ASCII 文件名：<code>quarantine-unlocker-macos-vX.Y.Z.zip</code>。
 
 ## 使用
 
@@ -64,6 +65,7 @@ The build creates these files under <code>dist/</code>:
 - <code>一键解锁助手-macOS.zip</code>
 
 You can also download the ZIP artifact from the latest successful GitHub Actions build.
+Versioned GitHub Release downloads use the ASCII filename <code>quarantine-unlocker-macos-vX.Y.Z.zip</code>.
 
 ## Use
 
